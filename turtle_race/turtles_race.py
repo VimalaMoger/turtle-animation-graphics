@@ -31,7 +31,7 @@ class TurtlesRace:
             self.__is_race_on = True
         while self.__is_race_on:
             for tr in self.__turtles:
-                # race ends at 330 pixel x position - finish line
+                # Race ends at 330 pixel x position - finish line
                 if tr.xcor() > FINISH_LINE:
                     self.__is_race_on = False
                     winning_color = tr.pencolor()
@@ -39,7 +39,7 @@ class TurtlesRace:
                         print(f"You've won! The {winning_color} turtle is the winner!")
                     else:
                         print(f"You lose. The {winning_color} turtle is the winner!")
-                    return  # Exits the race immediately winner is announced
+                    return  # Exits the race immediately after the winner is announced
 
                 # Each turtle moves rand_distance pixels in the direction it is facing
                 rand_distance = random.randint(0, 10)

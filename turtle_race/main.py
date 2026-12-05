@@ -12,9 +12,11 @@ if __name__ == '__main__':
 
     while True:
         user_bet = screen.textinput(f"{colors}", "Which turtle will win the race? Enter a color: or 'q' to end")
+
         # Exit if user clicks 'Cancel' or types 'q'
         if user_bet is None or user_bet.strip().lower() == 'q':
             break
+
         formatted_bet = user_bet.strip().title()
         if  formatted_bet in colors:
             turtles_race.create_colored_turtles()
