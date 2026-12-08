@@ -1,0 +1,20 @@
+# Screen Dimensions
+WINDOW_WIDTH = 800
+WINDOW_HEIGHT = 600
+
+# Starting Coordinates
+L_PADDLE_POSITION = (-350, 0)
+R_PADDLE_POSITION = (350, 0)
+BALL_POSITION = (0, 0)
+
+# Movement & Timing
+DISTANCE = 20
+DELAY = 0.1
+UP = 90
+DOWN = 270
+INITIAL_SPEED=10
+
+# Collision & Screen Boundaries
+X_LIMIT = 360
+Y_LIMIT = 280
+Y_PADDLE_SLIDE_OFF = 250
