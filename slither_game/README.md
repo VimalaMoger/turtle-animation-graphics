@@ -14,12 +14,14 @@ A classic Snake game built in Python using the `turtle` module and Object-Orient
 * Main Entry Point (`main.py`): Instantiates a `Slither` object and invokes `make_snake_move()` to bind controls and run the main game loop.
 
 ## Controls
-Key	        Action
-Up Arrow	Move Up
-Down Arrow	Move Down
-Left Arrow	Move Left
-Right Arrow	Move Right
-Mouse Click	Exit      window on Game Over
+
+| Key           | Action        |
+| ------------- | ------------- |
+| Up Arrow      | Move Up       |
+| Down Arrow    | Move Down     |
+| Left Arrow    | Move Left     |
+| Right Arrow   | Move Right    |
+| Mouse Click   | Exit          |
 
 ## Running the Game
 Python 3 is installed. From current project directory:
