@@ -9,11 +9,14 @@ from slither_game.food import Food
 
 
 class Slither:
+    """Manage the snake entity, movement, screen wrapping, and collision logic."""
 
     def __init__(self):
-        self.__segments = []
+        """Initialize the game screen, starting snake segments, scoreboard, and food."""
+        self._segments = []
         self.screen = turtle.Screen()
         self.setup_screen()             # Set up window dimensions, black bg, and tracer(0)
+        self.draw_three_circle()
         self.scoreboard = ScoreBoard()  #  ScoreBoard class object initialization
         self.food = Food()              #  Food class object initialization
         self.is_game_on = True
@@ -35,7 +38,7 @@ class Slither:
 
     def head(self):
         """Return the first segment (head) of the snake."""
-        return self.__segments[0]
+        return self._segments[0]
 
     @staticmethod
     def draw_a_circle():
@@ -50,19 +53,18 @@ class Slither:
         for i in range(3):
             new_segment = Slither.draw_a_circle()
             new_segment.goto(x, 0)
-            self.__segments.append(new_segment)
+            self._segments.append(new_segment)
             x -= MOVE_DISTANCE  # the body(segment 1 and 2) trails to the left behind the head
 
     def extend_segment(self):
-        """Add a new segment to the end of the snake"""
+        """Add a new segment to the end of the snake."""
         new_segment = self.draw_a_circle()
-        tail_position = self.__segments[-1].position()  # Place the new segment at the current tail's coordinates
+        tail_position = self._segments[-1].position()  # Place the new segment at the current tail's coordinates
         new_segment.goto(tail_position)
-        self.__segments.append(new_segment)
+        self._segments.append(new_segment)
 
     def make_snake_move(self):
-        """Initialize the game environment and run the main game loop."""
-        self.draw_three_circle()
+        """Run the main game loop."""
         self.keyboard_action()  # Keyboard controls - registers once
         while self.is_game_on:
             self.screen.update()  # Updates movement
@@ -76,17 +78,16 @@ class Slither:
 
     def move_forward(self):
         """Move the snake forward by shifting each body segment to the position of the segment ahead of it."""
-        for i in range(len(self.__segments) - 1, 0, -1):
-            new_x = self.__segments[i - 1].xcor()
-            new_y = self.__segments[i - 1].ycor()
-            self.__segments[i].goto(new_x, new_y)
+        for i in range(len(self._segments) - 1, 0, -1):
+            new_x = self._segments[i - 1].xcor()
+            new_y = self._segments[i - 1].ycor()
+            self._segments[i].goto(new_x, new_y)
         # Move the head forward by 20 pixels in its current direction
         self.head().forward(MOVE_DISTANCE)
         self.can_turn = True
 
     def check_bounds(self):
-        """Check for collision with the border - if snake hits top/bottom or left/right wall
-        - Wrap the snake to the opposite edge if it crosses any screen boundary."""
+        """Wrap the snake to the opposite edge if it crosses any screen boundary."""
         x = self.head().xcor()
         y = self.head().ycor()
         if x > X_LIMIT:
@@ -139,16 +140,16 @@ class Slither:
             self.can_turn = False
 
     def detect_collision_with_food(self):
-        """Detect collision with the food - If the snake is able to turn and its head comes within 20 pixels of the
+        """Extend the snake, reposition food, and increment the score when the head is within 20 pixels of the
         food"""
-        if self.can_turn and self.head().distance(self.food) < 20:
+        if self.head().distance(self.food) < 20:
             self.food.refresh()                 # Reposition the food
             self.extend_segment()               # Adds a segment to the snake at the end
             self.scoreboard.increase_score()    # Increments the player's score.
 
     def detect_collision_with_tail(self):
-        """Detect collision with the tail - if snake head hits its own body segments"""
-        for segment in self.__segments[1:]:
+        """End the game if the snake's head collides with any of its own body segments."""
+        for segment in self._segments[1:]:
             if self.head().distance(segment) < 15:
                 self.is_game_on = False
                 self.scoreboard.game_over()

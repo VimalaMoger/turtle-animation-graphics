@@ -1,9 +1,12 @@
 import random
 from turtle import Turtle
 
+
 class Food(Turtle):
+    """Represent the food item that spawns randomly on the screen."""
+
     def __init__(self):
-        """Represent the food item that spawns randomly on the screen."""
+        """Initialize the food and position it on the screen."""
         super().__init__()
         self.shape("circle")
         self.penup()

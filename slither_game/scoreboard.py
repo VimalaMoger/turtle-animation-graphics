@@ -3,6 +3,7 @@ from turtle import Turtle
 ALIGN = 'center'
 FONT = ('Arial', 24, 'normal')
 
+
 class ScoreBoard(Turtle):
     """Manage and display the player's score and game-over state."""
 
